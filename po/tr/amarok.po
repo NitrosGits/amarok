@@ -23,7 +23,7 @@ msgstr ""
 "Project-Id-Version: extragear-multimedia-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-08 02:56+0000\n"
-"PO-Revision-Date: 2026-11-10 21:38+0300\n"
+"PO-Revision-Date: 2026-12-03 20:17+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -49,7 +49,7 @@ msgstr ""
 #: ../data/DefaultPlaylistLayouts.xml:3
 #, kde-format
 msgid "Default"
-msgstr "Öntanımlı"
+msgstr "Varsayılan"
 
 #. i18n: tag layout attribute name
 #: ../data/DefaultPlaylistLayouts.xml:36
@@ -634,8 +634,8 @@ msgstr ""
 msgid ""
 "If set, Organize files will rename files according to a custom format string."
 msgstr ""
-"Ayarlanırsa dosyalar organize edilirken özel bir biçim dizisine göre yeniden "
-"adlandırılırlar."
+"Ayarlanırsa dosyalar organize edilirken özel bir biçim dizgesine göre "
+"yeniden adlandırılırlar."
 
 #. i18n: ectx: label, entry, group (OrganizeCollectionDialog)
 #: amarokconfig.kcfg:169
@@ -643,7 +643,7 @@ msgstr ""
 msgid "Format string for Organize files, if a custom naming scheme is used."
 msgstr ""
 "Özel bir adlandırma şeması kullanılıyorsa dosyalar organize edilirken "
-"kullanılacak biçim dizisi."
+"kullanılacak biçim dizgesi."
 
 #. i18n: ectx: whatsthis, entry, group (OrganizeCollectionDialog)
 #: amarokconfig.kcfg:170
@@ -653,7 +653,7 @@ msgid ""
 "files according to this format string."
 msgstr ""
 "Özel dosya adı şeması etkinleştirilmişse dosyalar organize edilirken bu "
-"biçim dizisine göre yeniden adlandırılırlar."
+"biçim dizgesine göre yeniden adlandırılırlar."
 
 #. i18n: ectx: label, entry, group (OrganizeCollectionDialog)
 #: amarokconfig.kcfg:174
@@ -667,21 +667,21 @@ msgstr "Değiştirilecek düzenli ifade."
 msgid ""
 "Organize files will replace substrings matching this regular expression."
 msgstr ""
-"Dosyalar organize edilirken bu düzenli ifade ile eşleşen alt diziler "
+"Dosyalar organize edilirken bu düzenli ifade ile eşleşen alt dizgeler "
 "değiştirilir."
 
 #. i18n: ectx: label, entry, group (OrganizeCollectionDialog)
 #: amarokconfig.kcfg:179
 #, kde-format
 msgid "Replacing string."
-msgstr "Değiştiren dizi."
+msgstr "Değiştiren dizge."
 
 #. i18n: ectx: whatsthis, entry, group (OrganizeCollectionDialog)
 #: amarokconfig.kcfg:180
 #, kde-format
 msgid "Organize files will replace matching substrings with this string."
 msgstr ""
-"Dosyalar organize edilirken bu dizi ile eşleşen alt diziler değiştirilir."
+"Dosyalar organize edilirken bu dizge ile eşleşen alt dizgeler değiştirilir."
 
 #. i18n: ectx: label, entry, group (OrganizeCollectionDialog)
 #: amarokconfig.kcfg:184
@@ -965,7 +965,7 @@ msgstr ""
 #: amarokconfig.kcfg:330
 #, kde-format
 msgid "Font color for OSD"
-msgstr "Ekran Üzeri Görüntü yazıtipi rengi"
+msgstr "Ekran Üzeri Görüntü yazı tipi rengi"
 
 #. i18n: ectx: whatsthis, entry, group (OSD)
 #: amarokconfig.kcfg:331
@@ -981,7 +981,7 @@ msgstr ""
 #: amarokconfig.kcfg:335
 #, kde-format
 msgid "Font scaling for OSD"
-msgstr "Ekran Üzeri Görüntü için yazıtipi ölçeklendirmesi"
+msgstr "Ekran Üzeri Görüntü için yazı tipi ölçeklendirmesi"
 
 #. i18n: ectx: whatsthis, entry, group (OSD)
 #: amarokconfig.kcfg:336
@@ -990,7 +990,7 @@ msgid ""
 "The scaling multiplier for the OSD font, in percent-of-normal. 100 is &#8220;"
 "normal size&#8221;."
 msgstr ""
-"Ekran Üzeri Görüntü yazıtipi için normalin yüzdesi türünden ölçeklendirme "
+"Ekran Üzeri Görüntü yazı tipi için normalin yüzdesi türünden ölçeklendirme "
 "çarpanı. 100, “normal” boyuttur."
 
 #. i18n: ectx: label, entry, group (OSD)
@@ -1007,7 +1007,7 @@ msgid ""
 "default value is 5000 ms."
 msgstr ""
 "Ekran Üzeri Görüntü’nün görüntüleneceği milisaniye türünden süre. 0 değeri "
-"asla gizlenmeyeceği anlamına gelir. Öntanımlı değer 5000 ms’dir."
+"asla gizlenmeyeceği anlamına gelir. Varsayılan değer 5000 ms’dir."
 
 #. i18n: ectx: label, entry, group (OSD)
 #: amarokconfig.kcfg:348
@@ -3000,7 +3000,7 @@ msgid ""
 "an embedded MySQL database running."
 msgstr ""
 "Dış bir veri tabanının kullanımını etkinleştirmek için işaretleyin. "
-"Öntanımlı olarak zaten çalışan bir gömülü MySQL veri tabanı vardır."
+"Varsayılan olarak zaten çalışan bir gömülü MySQL veri tabanı vardır."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseServer)
 #: configdialog/dialogs/DatabaseConfig.ui:23
@@ -3037,7 +3037,7 @@ msgstr "K&apı:"
 #, kde-format
 msgid "Enter the port number to access the server. Default is port 3306.\n"
 msgstr ""
-"Sunucuya erişmek için kapı numarasını girin. Öntanımlı bağlantı noktası "
+"Sunucuya erişmek için kapı numarasını girin. Varsayılan bağlantı noktası "
 "3306’dır.\n"
 
 #. i18n: ectx: property (text), widget (QLabel, labelUsername)
@@ -3052,7 +3052,7 @@ msgstr "&Kullanıcı adı:"
 #: configdialog/dialogs/DatabaseConfig.ui:118
 #, kde-format
 msgid "Enter the password for the default user.\n"
-msgstr "Öntanımlı kullanıcının parolasını girin.\n"
+msgstr "Varsayılan kullanıcının parolasını girin.\n"
 
 #. i18n: ectx: property (text), widget (QLabel, labelPassword)
 #. i18n: ectx: property (text), widget (QLabel, label_Password)
@@ -3081,7 +3081,7 @@ msgstr "&Veri tabanı:"
 #: configdialog/dialogs/DatabaseConfig.ui:178
 #, kde-format
 msgid "Enter the name of the database. Default preset is amarokdb.\n"
-msgstr "Veri tabanının adını girin. Öntanımlı önayar amarokdb’dir.\n"
+msgstr "Veri tabanının adını girin. Varsayılan önayar amarokdb’dir.\n"
 
 #. i18n: ectx: property (text), widget (QPushButton, button_Test)
 #: configdialog/dialogs/DatabaseConfig.ui:188
@@ -3262,7 +3262,7 @@ msgstr "Ruh hali görüntüleme stilini seç"
 #: configdialog/dialogs/GeneralConfig.ui:141
 #, kde-format
 msgid "Default (System colours)"
-msgstr "Öntanımlı (Sistem renkleri)"
+msgstr "Varsayılan (Sistem renkleri)"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_MoodbarPaintStyle)
 #: configdialog/dialogs/GeneralConfig.ui:146
@@ -3606,7 +3606,7 @@ msgstr "&Yarısaydam"
 #: configdialog/dialogs/NotificationsConfig.ui:226
 #, kde-format
 msgid "Font scale:"
-msgstr "Yazıtipi ölçeği:"
+msgstr "Yazı tipi ölçeği:"
 
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_OsdFontScaling)
 #: configdialog/dialogs/NotificationsConfig.ui:233
@@ -4095,7 +4095,7 @@ msgstr "Şu puanlı kişisel etiketleri göster:"
 #: context/applets/labels/labelsGeneralSettings.ui:127
 #, kde-format
 msgid "Affects the font size of the personal labels."
-msgstr "Kişisel etiketlerin yazıtipi puntosunu etkiler."
+msgstr "Kişisel etiketlerin yazı tipi puntosunu etkiler."
 
 #. i18n: ectx: property (text), widget (QCheckBox, autoAddCheckBox)
 #: context/applets/labels/labelsGeneralSettings.ui:145
@@ -4194,7 +4194,7 @@ msgstr "Şarkı Sözü Yapılandırması"
 #: context/applets/lyrics/package/contents/ui/ConfigDialog.qml:59
 #, kde-format
 msgid "Font size:"
-msgstr "Yazıtipi puntosu:"
+msgstr "Yazı tipi puntosu:"
 
 #: context/applets/lyrics/package/contents/ui/ConfigDialog.qml:75
 #, kde-format
@@ -4219,7 +4219,7 @@ msgstr "Ortaya hizala"
 #: context/applets/lyrics/package/contents/ui/ConfigDialog.qml:101
 #, kde-format
 msgid "Font:"
-msgstr "Yazıtipi:"
+msgstr "Yazı tipi:"
 
 #: context/applets/lyrics/package/contents/ui/main.qml:57
 #, kde-format
@@ -8065,7 +8065,7 @@ msgstr "Önayarlar"
 #: dialogs/EqualizerDialog.ui:41
 #, kde-format
 msgid "List of available equalizer presets."
-msgstr "Kullanılabilir öntanımlı ekolayzır ayarlarının listesi."
+msgstr "Kullanılabilir varsayılan ekolayzır ayarlarının listesi."
 
 #. i18n: ectx: property (toolTip), widget (QPushButton, eqPresetSaveBtn)
 #: dialogs/EqualizerDialog.ui:57
@@ -8090,13 +8090,13 @@ msgstr ""
 #: dialogs/EqualizerDialog.ui:89
 #, kde-format
 msgid "Reset selected preset setting to default or to the last saved change."
-msgstr "Seçili önayarı öntanımlıya veya son kaydedilen değişikliğe sıfırlayın."
+msgstr "Seçili önayarı varsayılana veya son kaydedilen değişikliğe sıfırlayın."
 
 #. i18n: ectx: property (text), widget (QPushButton, eqPresetResetBtn)
 #: dialogs/EqualizerDialog.ui:92
 #, kde-format
 msgid "Reset to Default"
-msgstr "Öntanımlıya Sıfırla"
+msgstr "Varsayılana Sıfırla"
 
 #. i18n: ectx: property (title), widget (QGroupBox, eqBandsGroupBox)
 #: dialogs/EqualizerDialog.ui:102
@@ -8275,7 +8275,7 @@ msgstr "Özgün: %1"
 #: dialogs/OrganizeCollectionDialog.cpp:317
 #, kde-format
 msgid "Preview: %1"
-msgstr "Önizleme: %1"
+msgstr "Ön izleme: %1"
 
 #: dialogs/OrganizeCollectionDialog.cpp:383
 #, kde-format
@@ -8336,7 +8336,7 @@ msgstr "Seçenekler"
 #: dialogs/OrganizeCollectionDialogBase.ui:94
 #, kde-format
 msgid "Destination Preview"
-msgstr "Hedef Önizlemesi"
+msgstr "Hedef Ön İzlemesi"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, overwriteCheck)
 #: dialogs/OrganizeCollectionDialogBase.ui:159
@@ -8588,7 +8588,7 @@ msgstr "Düzenli ifade"
 #: dialogs/OrganizeCollectionOptions.ui:200
 #, kde-format
 msgid "Character string"
-msgstr "Karakter dizisi"
+msgstr "Dizge"
 
 #: dialogs/TagDialog.cpp:517
 #, kde-format
@@ -8981,7 +8981,7 @@ msgstr "&Alt çizgileri boşlukla değiştir"
 #: dialogs/TagGuessOptions.ui:95
 #, kde-format
 msgid "Result Preview"
-msgstr "Sonuç Önizlemesi"
+msgstr "Sonuç Ön İzlemesi"
 
 #. i18n: ectx: property (text), widget (QLabel, Title_result)
 #. i18n: ectx: property (text), widget (QLabel, Artist_result)
@@ -11197,7 +11197,7 @@ msgstr "Hizalama: "
 #: playlist/layouts/LayoutEditDialog.cpp:152
 #, kde-format
 msgid "Font: "
-msgstr "Yazıtipi: "
+msgstr "Yazı tipi: "
 
 #: playlist/layouts/LayoutEditDialog.cpp:241
 #, kde-format
@@ -11246,12 +11246,12 @@ msgstr ""
 #: playlist/layouts/LayoutManager.cpp:417
 #, kde-format
 msgid "The layout '%1' is one of the default layouts and cannot be deleted."
-msgstr "“%1” yerleşimi öntanımlı yerleşimlerden biridir ve silinemez."
+msgstr "“%1” yerleşimi varsayılan yerleşimlerden biridir ve silinemez."
 
 #: playlist/layouts/LayoutManager.cpp:417
 #, kde-format
 msgid "Cannot Delete Default Layouts"
-msgstr "Öntanımlı Yerleşimler Silinemez"
+msgstr "Varsayılan Yerleşimler Silinemez"
 
 #: playlist/layouts/PlaylistLayoutEditDialog.cpp:81
 #, kde-format
@@ -11371,13 +11371,13 @@ msgid ""
 "The layout '%1' you modified is one of the default layouts and cannot be "
 "overwritten. Saved as new layout '%2'"
 msgstr ""
-"Değiştirdiğiniz “%1” yerleşimi, öntanımlı yerleşimlerden biridir ve üzerine "
+"Değiştirdiğiniz “%1” yerleşimi, varsayılan yerleşimlerden biridir ve üzerine "
 "yazılamaz. Yeni yerleşim “%2” olarak kaydedildi."
 
 #: playlist/layouts/PlaylistLayoutEditDialog.cpp:414
 #, kde-format
 msgid "Default Layout"
-msgstr "Öntanımlı Yerleşim"
+msgstr "Varsayılan Yerleşim"
 
 #. i18n: ectx: property (windowTitle), widget (QDialog, PlaylistLayoutEditDialog)
 #: playlist/layouts/PlaylistLayoutEditDialog.ui:20
@@ -11421,7 +11421,7 @@ msgstr "Araç ipuçlarını göster"
 #: widgets/Osd.cpp:517
 #, kde-format
 msgid "Preview"
-msgstr "Önizle"
+msgstr "Ön İzle"
 
 #: playlist/navigators/NavigatorConfigAction.cpp:34
 #, kde-format
@@ -12871,8 +12871,8 @@ msgid ""
 "Whether the APG should match tracks that equal, start with, end with, or "
 "contain the specified string."
 msgstr ""
-"OÇLÜ’nün belirtilen diziye eşit olan, onunla başlayan, biten veya bu diziyi "
-"içeren parçalarla eşleşmesi gerekip gerekmediği."
+"OÇLÜ’nün belirtilen dizgeye eşit olan, onunla başlayan, biten veya bu "
+"dizgeyi içeren parçalarla eşleşmesi gerekip gerekmediği."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, comboBox_ComparisonString)
 #: playlistgenerator/constraints/TagMatchEditWidget.ui:409
@@ -12902,7 +12902,7 @@ msgstr "içerir"
 #: playlistgenerator/constraints/TagMatchEditWidget.ui:432
 #, kde-format
 msgid "The string that the APG should use when matching tracks."
-msgstr "Parçaları eşleştirirken OÇLÜ’nün kullanması gereken dizi."
+msgstr "Parçaları eşleştirirken OÇLÜ’nün kullanması gereken dizge."
 
 #. i18n: ectx: property (whatsThis), widget (QComboBox, comboBox_ComparisonTime)
 #: playlistgenerator/constraints/TagMatchEditWidget.ui:460
@@ -14332,7 +14332,7 @@ msgstr "Albüm kapağı koleksiyona ekleniyor"
 #: services/magnatune/MagnatuneCollectionLocation.cpp:41
 #, kde-format
 msgid "Preview Tracks"
-msgstr "Parçaları Önizle"
+msgstr "Parçaları Ön İzle"
 
 #: services/magnatune/MagnatuneCollectionLocation.cpp:53
 #, kde-format
@@ -14342,7 +14342,7 @@ msgid ""
 "Remember that when buying from Magnatune the artist gets 50%. Also if you "
 "buy using Amarok, you support the Amarok project with 10%."
 msgstr ""
-"Kopyalamak üzere olduğunuz parçalar, Magnatune.com önizleme akışlarıdır. "
+"Kopyalamak üzere olduğunuz parçalar, Magnatune.com ön izleme akışlarıdır. "
 "Daha kaliteli ve reklâmsız akışlar için bir albüm indirmesini satın almayı "
 "düşünün. Unutmayın, Magnatune’dan alırken sanatçı %​50 pay alır. Ayrıca  "
 "Amarok kullanarak alırsanız Amarok projesine %​10 katkıda bulunmuş olursunuz."
@@ -14475,7 +14475,7 @@ msgstr "Akış Seçenekleri"
 #: services/magnatune/MagnatuneConfigWidget.ui:189
 #, kde-format
 msgid "Preview stream type:"
-msgstr "Önizleme akış türü:"
+msgstr "Ön izleme akışı türü:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, streamTypeComboBox)
 #: services/magnatune/MagnatuneConfigWidget.ui:197
@@ -14942,7 +14942,7 @@ msgstr[1] "%1 sanatçı) eklendi."
 #: services/mp3tunes/harmonydaemon/main.cpp:36
 #, kde-format
 msgid "Amarok's MP3tunes Harmony Daemon"
-msgstr "Amarok’un MP3Tunes Harmony Ardalan Süreci"
+msgstr "Amarok’un MP3Tunes Harmony Art Alan Süreci"
 
 #: services/mp3tunes/harmonydaemon/main.cpp:38
 #, kde-format
@@ -14977,7 +14977,7 @@ msgstr "https://amarok.kde.org"
 #: services/mp3tunes/harmonydaemon/main.cpp:48
 #, kde-format
 msgid "The identifier the daemon should use."
-msgstr "Ardalan sürecinin kullanması gereken tanımlayıcı."
+msgstr "Art alan sürecinin kullanması gereken tanımlayıcı."
 
 #: services/mp3tunes/harmonydaemon/main.cpp:49
 #, kde-format
@@ -16141,7 +16141,7 @@ msgid ""
 "On-Screen-Display preview\n"
 "Drag to reposition"
 msgstr ""
-"Ekran Üzeri Görüntü önizlemesi\n"
+"Ekran Üzeri Görüntü ön izlemesi\n"
 "Konumlandırmak için sürükleyin"
 
 #: widgets/Osd.cpp:772
