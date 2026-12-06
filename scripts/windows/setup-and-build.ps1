@@ -70,18 +70,39 @@ function InCraft([string]$Script) {
     if ($rc -ne 0) { Fail "command failed in Craft environment (exit $rc): $($Script.Split("`n")[0])" }
 }
 
-function Download($url, $out) {
+# Download with retries, resuming a partial file: some servers (gstreamer.freedesktop.org) drop connections or
+# answer 503 for long stretches. Data goes to "$out.part", so $out only ever exists when complete. Gives up after
+# $MaxStalls attempts in a row that add nothing.
+function Download($url, $out, [int]$MaxStalls = 12) {
     if (Test-Path $out) { return }
     Log "downloading $url"
-    # invent.kde.org answers 403 to PowerShell's default user agent from some networks (GitHub's runners)
+    # invent.kde.org answers 403 to some default user agents from some networks (GitHub's runners)
     $ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
-    try { Invoke-WebRequest $url -OutFile $out -UserAgent $ua -ErrorAction Stop }
-    catch {
-        $mirror = $url -replace '^https://invent\.kde\.org/packaging/craft/-/raw/master/', 'https://raw.githubusercontent.com/KDE/craft/master/'
-        if ($mirror -eq $url) { throw }
-        Log "failed ($($_.Exception.Message)); trying $mirror"
-        Invoke-WebRequest $mirror -OutFile $out -UserAgent $ua -ErrorAction Stop
+    $urls = @($url)
+    $mirror = $url -replace '^https://invent\.kde\.org/packaging/craft/-/raw/master/', 'https://raw.githubusercontent.com/KDE/craft/master/'
+    if ($mirror -ne $url) { $urls += $mirror }
+    $part = "$out.part"
+    # a leftover from an earlier run may belong to a different release behind the same file name
+    Remove-Item $part -ErrorAction SilentlyContinue
+    $stalls = 0
+    for ($i = 0; $stalls -lt $MaxStalls; $i++) {
+        $src = $urls[$i % $urls.Count]
+        $before = if (Test-Path $part) { (Get-Item $part).Length } else { 0 }
+        # --speed-*: abandon a connection that stays below 1 KB/s for a minute, then resume on a new one
+        curl.exe -fsSL -C - -A $ua --connect-timeout 30 --speed-limit 1024 --speed-time 60 -o $part $src
+        $rc = $LASTEXITCODE
+        if ($rc -eq 0) { Move-Item $part $out -Force; return }
+        $after = if (Test-Path $part) { (Get-Item $part).Length } else { 0 }
+        $stalls = if ($after -gt $before) { 0 } else { $stalls + 1 }
+        # 33/36: the server cannot resume. Parts from different mirrors must not be mixed either.
+        if ($rc -in 33,36 -or $urls.Count -gt 1) { Remove-Item $part -ErrorAction SilentlyContinue; $after = 0 }
+        if ($stalls -lt $MaxStalls) {
+            $wait = [Math]::Min(60, 10 * ($stalls + 1))
+            Log ("download interrupted (curl exit {0}), {1:N1} MB so far; retrying in {2}s" -f $rc, ($after / 1MB), $wait)
+            Start-Sleep $wait
+        }
     }
+    Fail "download failed after $MaxStalls attempts without progress: $url"
 }
 
 # ---------------------------------------------------------------------------------------------
