@@ -7,7 +7,7 @@
       powershell -ExecutionPolicy Bypass -File scripts\windows\setup-and-build.ps1 [-Stage all]
 
   Stages (each is idempotent and leaves a marker in $Work\.done, so a failed run can be resumed):
-      prereqs    Git, Python 3, Visual Studio 2022 Build Tools (C++ workload + Windows SDK)
+      prereqs    Git, Python 3, Visual Studio 2026 Build Tools (C++ workload + Windows SDK)
       craft      Bootstrap KDE Craft into $Craft
       deps       Qt6, KDE Frameworks, TagLib, FFTW from Craft's binary cache; KGlobalAccel from source
       gstreamer  Official GStreamer MSVC runtime+devel installer (checksum verified)
@@ -123,14 +123,17 @@ function Stage-Prereqs {
         Start-Process (Join-Path $Dl 'python.exe') -ArgumentList '/quiet','InstallAllUsers=1','PrependPath=1','Include_test=0' -Wait
     }
     $vsw = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-    $haveVs = (Test-Path $vsw) -and (& $vsw -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath)
+    $haveVs = (Test-Path $vsw) -and (& $vsw -products * -version '[18.0,19.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath)
     if (-not $haveVs) {
-        Download 'https://aka.ms/vs/17/release/vs_BuildTools.exe' (Join-Path $Dl 'vs_BuildTools.exe')
+        Download 'https://aka.ms/vs/stable/vs_buildtools.exe' (Join-Path $Dl 'vs2026_buildtools.exe')
         Log 'installing Visual Studio Build Tools (about 8 GB, takes a while)'
-        $p = Start-Process (Join-Path $Dl 'vs_BuildTools.exe') -Wait -PassThru -ArgumentList '--quiet','--wait','--norestart','--nocache',
+        $p = Start-Process (Join-Path $Dl 'vs2026_buildtools.exe') -Wait -PassThru -ArgumentList '--quiet','--wait','--norestart','--nocache',
             '--add','Microsoft.VisualStudio.Workload.VCTools','--includeRecommended',
             '--add','Microsoft.VisualStudio.Component.VC.Tools.ARM64','--add','Microsoft.VisualStudio.Component.Windows11SDK.26100'
         if ($p.ExitCode -notin 0,3010) { Fail "Visual Studio Build Tools install failed (exit $($p.ExitCode))" }
+        if (-not (& $vsw -products * -version '[18.0,19.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath)) {
+            Fail 'the installer ran but no Visual Studio 2026 C++ x64 toolset was found'
+        }
     }
     # new PATH for this session
     $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
@@ -140,6 +143,11 @@ function Stage-Prereqs {
 
 # ---------------------------------------------------------------------------------------------
 function Stage-Craft {
+    # KDE's Windows binary cache is built with VS 2026; a Craft root set up for another compiler cannot be reused.
+    $ini = "$Craft\etc\CraftSettings.ini"
+    if ((Test-Path $ini) -and -not (Select-String -Path $ini -Pattern '^\s*ABI\s*=.*msvc2026' -Quiet)) {
+        Fail "$Craft was set up for an older compiler; delete $Craft and $Work, then run again"
+    }
     if (IsDone 'craft') { Log 'craft: done'; return }
     if (Test-Path "$Craft\craft\craftenv.ps1") { MarkDone 'craft'; return }
     New-Item -ItemType Directory -Force $Craft, "$Craft\download" | Out-Null
@@ -147,6 +155,11 @@ function Stage-Craft {
     $boot = "$Craft\download\CraftBootstrap.py"
     Download 'https://invent.kde.org/packaging/craft/-/raw/master/setup/CraftBootstrap.py' $boot
     if (-not (Test-Path $boot)) { Fail 'could not download CraftBootstrap.py' }
+    # --use-defaults selects msvc2022 and there is no option for the compiler, so change the default
+    $code = Get-Content $boot -Raw
+    $patched = $code -replace '\("msvc2022", "cl"\),(\s+returnDefaultWithoutPrompt)', '("msvc2026", "cl"),$1'
+    if ($patched -notmatch '\("msvc2026", "cl"\),\s+returnDefaultWithoutPrompt') { Fail 'CraftBootstrap.py changed: cannot select msvc2026' }
+    [IO.File]::WriteAllText($boot, $patched)
     Log 'bootstrapping Craft'
     & $py $boot --prefix $Craft --branch master --use-defaults
     if ($LASTEXITCODE -ne 0) { Fail 'Craft bootstrap failed' }

@@ -74,7 +74,7 @@ $launcher = Join-Path $stage 'Amarok.exe'
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path $launcher)) { Fail 'launcher build failed' }
 
 Log 'fetching the Visual C++ runtime'
-Invoke-WebRequest 'https://aka.ms/vs/17/release/vc_redist.x64.exe' -OutFile (Join-Path $stage 'vc_redist.x64.exe') -ErrorAction Stop
+Invoke-WebRequest 'https://aka.ms/vs/18/release/vc_redist.x64.exe' -OutFile (Join-Path $stage 'vc_redist.x64.exe') -ErrorAction Stop
 
 $installer = Join-Path $Out "Amarok-$Version-win64-setup.exe"
 Log "building $installer"
